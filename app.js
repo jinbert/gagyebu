@@ -588,7 +588,13 @@
           state.recurs.push(d);
         } else {
           if (d.start !== r.start) d.activeFrom = null;        // 시작일을 바꾸면 그 시작일부터 다시 계산
-          if (d.freq !== r.freq) d.activeFrom = t;             // 주기를 바꾸면 회차 열쇠 모양이 달라져 지난 회차가 다시 들어가므로 오늘부터
+          if (d.freq !== r.freq) {                             // 주기를 바꾸면 회차 열쇠 모양이 달라져 지난 회차가 다시 들어가므로 오늘부터
+            var last = '';                                     // 오늘 회차가 이미 들어갔으면 같은 날 두 번 들어가지 않게 내일부터
+            Object.keys(state.occ).forEach(function (k) { if (k.indexOf(r.id + '|') === 0 && state.occ[k] > last) last = state.occ[k]; });
+            state.tx.forEach(function (x) { if (x.recurId === r.id && x.date > last) last = x.date; });
+            if (last >= t) { var nx = R.parseYmd(last); nx.setDate(nx.getDate() + 1); d.activeFrom = R.ymd(nx); }
+            else d.activeFrom = t;
+          }
           if (d.active && !r.active) d.activeFrom = t;         // 꺼져 있던 기간은 채우지 않음
           var i = state.recurs.findIndex(function (x) { return x.id === r.id; });
           if (i >= 0) state.recurs[i] = d;
