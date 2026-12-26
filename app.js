@@ -595,7 +595,7 @@
             if (last >= t) { var nx = R.parseYmd(last); nx.setDate(nx.getDate() + 1); d.activeFrom = R.ymd(nx); }
             else d.activeFrom = t;
           }
-          if (d.active && !r.active) d.activeFrom = t;         // 꺼져 있던 기간은 채우지 않음
+          if (d.active && !r.active && d.freq === r.freq) d.activeFrom = t;   // 꺼져 있던 기간은 채우지 않음 (주기도 바꿨으면 위에서 정한 날짜를 그대로 씀)
           var i = state.recurs.findIndex(function (x) { return x.id === r.id; });
           if (i >= 0) state.recurs[i] = d;
         }

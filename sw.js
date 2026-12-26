@@ -1,6 +1,6 @@
 /* 오프라인용 service worker
    앱 파일을 고친 뒤 올릴 때는 아래 VERSION 숫자를 하나 올리세요. */
-var VERSION = 'v3';
+var VERSION = 'v4';
 var CACHE = 'gagyebu-' + VERSION;
 var ASSETS = [
   './',
