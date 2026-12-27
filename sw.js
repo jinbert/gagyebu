@@ -1,6 +1,6 @@
 /* 오프라인용 service worker
    앱 파일을 고친 뒤 올릴 때는 아래 VERSION 숫자를 하나 올리세요. */
-var VERSION = 'v4';
+var VERSION = 'v6';
 var CACHE = 'gagyebu-' + VERSION;
 var ASSETS = [
   './',
@@ -13,7 +13,10 @@ var ASSETS = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  // cache: 'reload' = 브라우저에 남아 있는 옛 파일 말고 서버에서 새로 받아 온다.
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(ASSETS.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
